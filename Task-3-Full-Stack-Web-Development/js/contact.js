@@ -4,7 +4,7 @@
 
 import { supabase } from "./supabase.js";
 
-import { logout } from "./auth.js";
+import { logout, watchAuth } from "./auth.js";
 import {
   showToast,
   showSpinner,
@@ -25,11 +25,32 @@ document
 
 
 // ─────────────────────────────────────────────────────────────
-// Logout
+// Auth State & Logout
 // ─────────────────────────────────────────────────────────────
 document
   .getElementById("logoutBtn")
   ?.addEventListener("click", logout);
+
+document
+  .getElementById("mobileLogoutBtn")
+  ?.addEventListener("click", logout);
+
+watchAuth(
+  () => {
+    document.getElementById("guestNav")?.classList.add("hidden");
+    document.getElementById("userNav")?.classList.remove("hidden");
+    document.getElementById("userNav")?.classList.add("flex");
+    document.getElementById("mobileGuestNav")?.classList.add("hidden");
+    document.getElementById("mobileUserNav")?.classList.remove("hidden");
+  },
+  () => {
+    document.getElementById("guestNav")?.classList.remove("hidden");
+    document.getElementById("userNav")?.classList.add("hidden");
+    document.getElementById("userNav")?.classList.remove("flex");
+    document.getElementById("mobileGuestNav")?.classList.remove("hidden");
+    document.getElementById("mobileUserNav")?.classList.add("hidden");
+  }
+);
 
 
 // ─────────────────────────────────────────────────────────────
