@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Post Item — Lost & Found</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body class="bg-[#F8F5E9] text-[#24231F] min-h-screen flex flex-col">
+
+  <div id="globalSpinner" style="display:none;"><div class="spinner-ring"></div></div>
+
+  <!-- Navbar -->
+  <nav class="navbar fixed top-0 left-0 right-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
+      <a href="index.html" class="flex items-center gap-3 shrink-0">
+        <div class="w-8 h-8 border border-[#24231F] bg-[#EAE3D2] flex items-center justify-center font-display font-bold text-[#24231F] text-xs tracking-tight">L&amp;F</div>
+        <span class="font-display font-semibold text-[#24231F] text-base tracking-tight hidden sm:block whitespace-nowrap">Lost &amp; Found</span>
+      </a>
+      <div class="hidden lg:flex items-center gap-7 text-sm font-medium">
+        <a href="index.html"     class="nav-link">Home</a>
+        <a href="lost.html"      class="nav-link">Lost Items</a>
+        <a href="found.html"     class="nav-link">Found Items</a>
+        <a href="post.html"      class="nav-link nav-link-active">Post Item</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="contact.html"   class="nav-link">Contact</a>
+      </div>
+      <div class="flex items-center gap-3 shrink-0">
+        <button id="logoutBtn" class="text-[#665D4E] hover:text-[#24231F] text-xs uppercase tracking-[0.14em] font-semibold transition-colors whitespace-nowrap">Logout</button>
+        <button id="mobileMenuBtn" class="lg:hidden text-[#24231F] p-2 border border-transparent hover:border-[#D8D0BE]" aria-label="Toggle Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-[#D8D0BE] bg-[#F8F5E9]">
+      <div class="px-4 py-4 space-y-2 text-sm font-medium">
+        <a href="index.html"     class="block py-2 text-[#665D4E] hover:text-[#24231F]">Home</a>
+        <a href="lost.html"      class="block py-2 text-[#665D4E] hover:text-[#24231F]">Lost Items</a>
+        <a href="found.html"     class="block py-2 text-[#665D4E] hover:text-[#24231F]">Found Items</a>
+        <a href="post.html"      class="block py-2 text-[#24231F] font-semibold">Post Item</a>
+        <a href="dashboard.html" class="block py-2 text-[#665D4E] hover:text-[#24231F]">Dashboard</a>
+        <a href="contact.html"   class="block py-2 text-[#665D4E] hover:text-[#24231F]">Contact</a>
+        <div class="pt-3 border-t border-[#D8D0BE]">
+          <button id="mobileLogoutBtn" type="button" class="py-2 text-[#665D4E] hover:text-[#24231F] text-xs uppercase tracking-[0.14em] font-semibold">Logout</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <div class="pt-24 pb-8 px-4 border-b border-[#D8D0BE] bg-[#EAE3D2]/40">
+    <div class="max-w-2xl mx-auto">
+      <div class="flex items-center gap-2 text-xs text-[#665D4E] mb-2">
+        <a href="index.html" class="hover:text-[#24231F] transition-colors">Home</a>
+        <span>/</span>
+        <span id="breadcrumb" class="text-[#24231F]">Post Item</span>
+      </div>
+      <h1 id="pageTitle" class="font-display text-3xl sm:text-4xl font-medium text-[#24231F]">Post an Item</h1>
+      <p id="pageSubtitle" class="text-[#665D4E] text-sm mt-1">Fill in the details to help others find or return the item</p>
+    </div>
+  </div>
+
+  <!-- Form -->
+  <main class="max-w-2xl w-full mx-auto px-4 py-8 sm:py-12 flex-1">
+    <div class="editorial-frame p-5 sm:p-10 animate-fade-in-up">
+
+      <!-- Type Toggle -->
+      <div class="mb-7 pb-6 border-b border-[#D8D0BE]">
+        <label class="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#665D4E] mb-3">I am posting a…</label>
+        <div class="flex border border-[#24231F]">
+          <button type="button" id="typeLost"
+            class="flex-1 py-3 text-xs uppercase tracking-[0.14em] font-semibold transition-colors flex items-center justify-center gap-2 bg-[#24231F] text-[#F8F5E9]">
+            Lost Item
+          </button>
+          <button type="button" id="typeFound"
+            class="flex-1 py-3 text-xs uppercase tracking-[0.14em] font-semibold transition-colors flex items-center justify-center gap-2 border-l border-[#24231F] bg-[#F8F5E9] text-[#8B806D] hover:text-[#24231F]">
+            Found Item
+          </button>
+        </div>
+      </div>
+
+      <!-- Form Fields -->
+      <div class="space-y-6">
+        <!-- Title -->
+        <div>
+          <label class="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#665D4E] mb-2">Item Title <span class="text-[#24231F]">*</span></label>
+          <input id="fieldTitle" type="text" placeholder="e.g. Blue iPhone 14 Pro, Black Wallet, Car Keys…" required
+            class="input-field w-full px-4 py-3 text-sm"/>
+        </div>
+
+        <!-- Category -->
+        <div>
+          <label class="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#665D4E] mb-2">Category <span class="text-[#24231F]">*</span></label>
+          <select id="fieldCategory" class="input-field w-full px-4 py-3 text-sm cursor-pointer" required>
+            <option value="">Select a category…</option>
+            <option value="electronics">Electronics</option>
+            <option value="clothing">Clothing</option>
+            <option value="jewelry">Jewelry</option>
+            <option value="documents">Documents</option>
+            <option value="bags">Bags</option>
+            <option value="keys">Keys</option>
+            <option value="wallet">Wallet</option>
+            <option value="pet">Pet</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <!-- Description -->
+        <div>
+          <label class="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#665D4E] mb-2">Description <span class="text-[#24231F]">*</span></label>
+          <textarea id="fieldDescription" rows="4" placeholder="Describe the item in detail — color, brand, distinguishing features…" required
+            class="input-field w-full px-4 py-3 text-sm resize-none"></textarea>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-5">
+          <!-- Location -->
+          <div class="min-w-0">
+            <label class="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#665D4E] mb-2">Location</label>
+            <input id="fieldLocation" type="text" placeholder="Where was it lost/found?"
+              class="input-field w-full px-4 py-3 text-sm"/>
+          </div>
+
+          <!-- Date -->
+          <div class="min-w-0">
+            <label class="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#665D4E] mb-2">Date Lost / Found</label>
+            <input id="fieldDate" type="date"
+              class="input-field w-full min-w-0 px-4 py-3 text-sm"/>
+          </div>
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <label class="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#665D4E] mb-2">Contact Info (optional)</label>
+          <input id="fieldContact" type="text" placeholder="Phone number or email for direct contact"
+            class="input-field w-full px-4 py-3 text-sm"/>
+        </div>
+
+        <!-- Image Upload -->
+        <div>
+          <label class="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#665D4E] mb-2">Photo</label>
+          <div id="uploadZone" class="upload-zone p-5 sm:p-8 text-center" onclick="document.getElementById('fileInput').click()">
+            <div id="uploadPrompt">
+              <div class="inline-flex items-center justify-center w-10 h-10 border border-[#24231F] bg-[#F8F5E9] text-[#24231F] mb-3">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z"/><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z"/></svg>
+              </div>
+              <p class="text-[#24231F] text-sm font-medium">Click or drag to upload a photograph</p>
+              <p class="text-[#665D4E] text-xs mt-1">PNG, JPG up to 5MB</p>
+            </div>
+            <div id="uploadPreview" class="hidden">
+              <img id="previewImg" src="" alt="Preview" class="max-h-48 max-w-full w-auto mx-auto border border-[#D8D0BE] object-contain mb-3"/>
+              <p class="text-[#665D4E] text-xs break-all" id="previewName"></p>
+              <button type="button" id="removeImg" class="text-[#24231F] underline underline-offset-4 text-xs mt-2 hover:text-[#665D4E]">Remove photograph</button>
+            </div>
+          </div>
+          <input id="fileInput" type="file" accept="image/*" class="hidden"/>
+
+          <!-- Upload Progress -->
+          <div id="uploadProgress" class="hidden mt-3">
+            <div class="flex justify-between text-xs text-[#665D4E] mb-1.5">
+              <span>Uploading…</span>
+              <span id="progressPct" class="text-[#24231F] font-semibold">0%</span>
+            </div>
+            <div class="progress-bar">
+              <div id="progressFill" class="progress-fill" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Submit -->
+      <div class="flex flex-col-reverse sm:flex-row gap-3 mt-8 pt-6 border-t border-[#D8D0BE]">
+        <a href="dashboard.html" class="btn-outline flex-1 py-3.5 text-xs uppercase tracking-[0.14em] font-semibold text-center">
+          Cancel
+        </a>
+        <button id="submitBtn" type="button"
+          class="btn-primary flex-1 py-3.5 text-xs uppercase tracking-[0.14em] font-semibold">
+          Post Item
+        </button>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="border-t border-[#D8D0BE] py-6 px-4 text-center text-[#665D4E] text-xs bg-[#EAE3D2]/40">
+    © 2025 Lost &amp; Found Platform
+  </footer>
+
+  <script type="module">
+    import { requireAuth, logout } from "./js/auth.js";
+    import { createPost, fetchPost, updatePost } from "./js/posts.js";
+    import { showToast, safeImageUrl } from "./js/ui.js";
+
+    document.getElementById("mobileMenuBtn")?.addEventListener("click", () => {
+      document.getElementById("mobileMenu").classList.toggle("hidden");
+    });
+    document.getElementById("logoutBtn")?.addEventListener("click", logout);
+    document.getElementById("mobileLogoutBtn")?.addEventListener("click", logout);
+
+    const params  = new URLSearchParams(window.location.search);
+    let postType  = params.get("type") || "lost";
+    const editId  = params.get("id");
+    const isEdit  = params.get("edit") === "1" && editId;
+    let selectedFile = null;
+    let hasExistingImage = false;
+    let removeExistingImage = false;
+    let currentUser;
+
+    // Require auth
+    currentUser = await requireAuth();
+
+    // Set page titles
+    if (isEdit) {
+      document.getElementById("pageTitle").textContent     = "Edit Item";
+      document.getElementById("pageSubtitle").textContent  = "Update your post details";
+      document.getElementById("breadcrumb").textContent    = "Edit Post";
+      document.getElementById("submitBtn").textContent     = "Save Changes";
+    }
+
+    // Type toggle logic
+    function setType(t) {
+      postType = t;
+      const lostBtn  = document.getElementById("typeLost");
+      const foundBtn = document.getElementById("typeFound");
+      lostBtn.className  = `flex-1 py-3 text-xs uppercase tracking-[0.14em] font-semibold transition-colors flex items-center justify-center gap-2 ${t === "lost"  ? "bg-[#24231F] text-[#F8F5E9]" : "bg-[#F8F5E9] text-[#8B806D] hover:text-[#24231F]"}`;
+      foundBtn.className = `flex-1 py-3 text-xs uppercase tracking-[0.14em] font-semibold transition-colors flex items-center justify-center gap-2 border-l border-[#24231F] ${t === "found" ? "bg-[#24231F] text-[#F8F5E9]" : "bg-[#F8F5E9] text-[#8B806D] hover:text-[#24231F]"}`;
+    }
+
+    setType(postType);
+    document.getElementById("typeLost").addEventListener("click",  () => setType("lost"));
+    document.getElementById("typeFound").addEventListener("click", () => setType("found"));
+
+    // Image handling
+    const fileInput   = document.getElementById("fileInput");
+    const uploadZone  = document.getElementById("uploadZone");
+    const uploadPrompt = document.getElementById("uploadPrompt");
+    const uploadPreview = document.getElementById("uploadPreview");
+
+    fileInput.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (file.size > 5 * 1024 * 1024) { showToast("Image must be under 5MB.", "error"); return; }
+      selectedFile = file;
+      removeExistingImage = false;
+      const url = URL.createObjectURL(file);
+      document.getElementById("previewImg").src = url;
+      document.getElementById("previewName").textContent = file.name;
+      uploadPrompt.classList.add("hidden");
+      uploadPreview.classList.remove("hidden");
+    });
+
+    document.getElementById("removeImg").addEventListener("click", (e) => {
+      e.stopPropagation();
+      selectedFile = null;
+      if (isEdit && hasExistingImage) removeExistingImage = true;
+      fileInput.value = "";
+      uploadPreview.classList.add("hidden");
+      uploadPrompt.classList.remove("hidden");
+    });
+
+    uploadZone.addEventListener("dragover",  (e) => { e.preventDefault(); uploadZone.classList.add("drag-over"); });
+    uploadZone.addEventListener("dragleave", ()  => uploadZone.classList.remove("drag-over"));
+    uploadZone.addEventListener("drop",      (e) => {
+      e.preventDefault(); uploadZone.classList.remove("drag-over");
+      const file = e.dataTransfer.files[0];
+      if (file) { fileInput.files = e.dataTransfer.files; fileInput.dispatchEvent(new Event("change")); }
+    });
+
+    // Load edit data
+    let editAuthorized = !isEdit;
+    if (isEdit) {
+      try {
+        const item = await fetchPost(postType, editId);
+        if (!item) {
+          showToast("Item not found.", "error");
+          setTimeout(() => window.location.href = "dashboard.html", 800);
+        } else if (!currentUser?.id || item.userId !== currentUser.id) {
+          showToast("You do not have permission to edit this item.", "error");
+          setTimeout(() => window.location.href = "dashboard.html", 800);
+        } else {
+          editAuthorized = true;
+          document.getElementById("fieldTitle").value       = item.title       || "";
+          document.getElementById("fieldCategory").value   = item.category    || "";
+          document.getElementById("fieldDescription").value= item.description || "";
+          document.getElementById("fieldLocation").value   = item.location    || "";
+          document.getElementById("fieldContact").value    = item.contact     || "";
+          if (item.date) document.getElementById("fieldDate").value = item.date;
+          const safeExistingUrl = safeImageUrl(item.imageUrl);
+          if (safeExistingUrl) {
+            hasExistingImage = true;
+            document.getElementById("previewImg").src = safeExistingUrl;
+            document.getElementById("previewName").textContent = "Existing image";
+            uploadPrompt.classList.add("hidden");
+            uploadPreview.classList.remove("hidden");
+          }
+        }
+      } catch(e) {
+        showToast("Could not load post for editing.", "error");
+        setTimeout(() => window.location.href = "dashboard.html", 800);
+      }
+    }
+
+    // Submit
+    document.getElementById("submitBtn").addEventListener("click", async () => {
+      if (isEdit && !editAuthorized) {
+        showToast("You do not have permission to edit this item.", "error");
+        return;
+      }
+      const title       = document.getElementById("fieldTitle").value.trim();
+      const category    = document.getElementById("fieldCategory").value;
+      const description = document.getElementById("fieldDescription").value.trim();
+      const location    = document.getElementById("fieldLocation").value.trim();
+      const date        = document.getElementById("fieldDate").value;
+      const contact     = document.getElementById("fieldContact").value.trim();
+
+      if (!title || !category || !description) {
+        showToast("Please fill in all required fields.", "error");
+        return;
+      }
+
+      const onProgress = (pct) => {
+        document.getElementById("uploadProgress").classList.remove("hidden");
+        document.getElementById("progressPct").textContent  = pct + "%";
+        document.getElementById("progressFill").style.width = pct + "%";
+      };
+
+      const data = { title, category, description, location, date, contact };
+
+      if (isEdit) {
+        const ok = await updatePost(postType, editId, data, {
+          imageFile: selectedFile,
+          removeImage: removeExistingImage,
+          userId: currentUser.id,
+          onProgress,
+        });
+        if (ok) setTimeout(() => window.location.href = "dashboard.html", 800);
+      } else {
+        const id = await createPost(postType, data, selectedFile, currentUser.id, onProgress);
+        if (id) setTimeout(() => window.location.href = postType === "lost" ? "lost.html" : "found.html", 800);
+      }
+    });
+  </script>
+</body>
+</html>

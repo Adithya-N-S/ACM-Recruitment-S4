@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lost Items — Lost & Found</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body class="bg-[#F8F5E9] text-[#24231F] min-h-screen flex flex-col">
+
+  <div id="globalSpinner" style="display:none;"><div class="spinner-ring"></div></div>
+
+  <!-- Navbar -->
+  <nav class="navbar fixed top-0 left-0 right-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
+      <a href="index.html" class="flex items-center gap-3 shrink-0">
+        <div class="w-8 h-8 border border-[#24231F] bg-[#EAE3D2] flex items-center justify-center font-display font-bold text-[#24231F] text-xs tracking-tight">L&amp;F</div>
+        <span class="font-display font-semibold text-[#24231F] text-base tracking-tight hidden sm:block whitespace-nowrap">Lost &amp; Found</span>
+      </a>
+      <div class="hidden lg:flex items-center gap-7 text-sm font-medium">
+        <a href="index.html"     class="nav-link">Home</a>
+        <a href="lost.html"      class="nav-link nav-link-active">Lost Items</a>
+        <a href="found.html"     class="nav-link">Found Items</a>
+        <a href="post.html"      class="nav-link">Post Item</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="contact.html"   class="nav-link">Contact</a>
+      </div>
+      <div class="flex items-center gap-3 shrink-0">
+        <div id="guestNav">
+          <a href="login.html" class="btn-outline px-4 py-2 text-xs uppercase tracking-[0.14em] font-semibold whitespace-nowrap">Login</a>
+        </div>
+        <div id="userNav" class="hidden flex items-center gap-3">
+          <a href="post.html?type=lost" class="btn-primary px-4 py-2 text-xs uppercase tracking-[0.14em] font-semibold whitespace-nowrap">+ Post</a>
+          <a href="dashboard.html" class="text-[#665D4E] hover:text-[#24231F] text-xs uppercase tracking-[0.14em] font-semibold transition-colors whitespace-nowrap">Dashboard</a>
+        </div>
+        <button id="mobileMenuBtn" class="lg:hidden text-[#24231F] p-2 border border-transparent hover:border-[#D8D0BE]" aria-label="Toggle Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-[#D8D0BE] bg-[#F8F5E9]">
+      <div class="px-4 py-4 space-y-2 text-sm font-medium">
+        <a href="index.html"     class="block py-2 text-[#665D4E] hover:text-[#24231F]">Home</a>
+        <a href="lost.html"      class="block py-2 text-[#24231F] font-semibold">Lost Items</a>
+        <a href="found.html"     class="block py-2 text-[#665D4E] hover:text-[#24231F]">Found Items</a>
+        <a href="post.html"      class="block py-2 text-[#665D4E] hover:text-[#24231F]">Post Item</a>
+        <a href="dashboard.html" class="block py-2 text-[#665D4E] hover:text-[#24231F]">Dashboard</a>
+        <a href="contact.html"   class="block py-2 text-[#665D4E] hover:text-[#24231F]">Contact</a>
+        <div id="mobileGuestNav" class="pt-3 border-t border-[#D8D0BE] flex items-center gap-3">
+          <a href="login.html" class="block py-2 text-[#24231F] font-semibold">Login</a>
+          <span class="text-[#D8D0BE]">/</span>
+          <a href="login.html?signup=1" class="block py-2 text-[#665D4E] hover:text-[#24231F]">Sign Up</a>
+        </div>
+        <div id="mobileUserNav" class="hidden pt-3 border-t border-[#D8D0BE] flex items-center justify-between">
+          <a href="post.html?type=lost" class="block py-2 text-[#24231F] font-semibold">+ Post Lost Item</a>
+          <button id="mobileLogoutBtn" type="button" class="py-2 text-[#665D4E] hover:text-[#24231F] text-xs uppercase tracking-[0.14em] font-semibold">Logout</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <div class="pt-24 pb-8 px-4 border-b border-[#D8D0BE] bg-[#EAE3D2]/40">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 text-xs text-[#665D4E] mb-2">
+            <a href="index.html" class="hover:text-[#24231F] transition-colors">Home</a>
+            <span>/</span>
+            <span class="text-[#24231F]">Lost Items</span>
+          </div>
+          <h1 class="font-display text-3xl sm:text-4xl font-medium text-[#24231F]">Lost Items</h1>
+          <p class="text-[#665D4E] text-sm mt-1">Help reunite these belongings with their owners</p>
+        </div>
+        <a href="post.html?type=lost"
+          class="btn-primary px-5 py-3 text-xs uppercase tracking-[0.14em] font-semibold inline-flex items-center gap-2 self-start sm:self-auto">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+          Report Lost Item
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filters Bar -->
+  <div class="md:sticky md:top-16 z-40 bg-[#F8F5E9]/95 border-b border-[#D8D0BE] px-4 py-4">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-3 lg:flex gap-3">
+      <!-- Search -->
+      <div class="relative sm:col-span-3 lg:flex-1 min-w-0">
+        <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#665D4E]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+        <input id="searchInput" type="text" placeholder="Search by title, description, or location…"
+          class="input-field w-full pl-11 pr-4 py-2.5 text-sm"/>
+      </div>
+      <!-- Category -->
+      <select id="categoryFilter" class="input-field w-full lg:w-44 px-4 py-2.5 text-sm cursor-pointer">
+        <option value="all">All Categories</option>
+        <option value="electronics">Electronics</option>
+        <option value="clothing">Clothing</option>
+        <option value="jewelry">Jewelry</option>
+        <option value="documents">Documents</option>
+        <option value="bags">Bags</option>
+        <option value="keys">Keys</option>
+        <option value="wallet">Wallet</option>
+        <option value="pet">Pet</option>
+        <option value="other">Other</option>
+      </select>
+      <!-- Status -->
+      <select id="statusFilter" class="input-field w-full lg:w-40 px-4 py-2.5 text-sm cursor-pointer">
+        <option value="all">All Statuses</option>
+        <option value="open">Open</option>
+        <option value="claimed">Claimed</option>
+        <option value="reunited">Reunited</option>
+      </select>
+      <!-- Sort -->
+      <select id="sortSelect" class="input-field w-full lg:w-40 px-4 py-2.5 text-sm cursor-pointer">
+        <option value="newest">Newest First</option>
+        <option value="oldest">Oldest First</option>
+      </select>
+    </div>
+    <!-- Results count -->
+    <div class="max-w-7xl mx-auto mt-3">
+      <span class="text-xs text-[#665D4E]">Showing <span id="resultCount" class="text-[#24231F] font-semibold">…</span></span>
+    </div>
+  </div>
+
+  <!-- Items Grid -->
+  <main class="max-w-7xl w-full mx-auto px-4 py-10 flex-1">
+    <div id="itemsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <!-- Dynamic -->
+    </div>
+  </main>
+
+  <footer class="border-t border-[#D8D0BE] py-6 px-4 text-center text-[#665D4E] text-xs bg-[#EAE3D2]/40">
+    © 2025 Lost &amp; Found Platform
+  </footer>
+
+  <script type="module">
+    import { watchAuth, logout } from "./js/auth.js";
+    import { initSearch }        from "./js/search.js";
+
+    document.getElementById("mobileMenuBtn")?.addEventListener("click", () => {
+      document.getElementById("mobileMenu").classList.toggle("hidden");
+    });
+    document.getElementById("mobileLogoutBtn")?.addEventListener("click", logout);
+
+    watchAuth(
+      () => {
+        document.getElementById("guestNav").classList.add("hidden");
+        document.getElementById("userNav").classList.remove("hidden");
+        document.getElementById("userNav").classList.add("flex");
+        document.getElementById("mobileGuestNav")?.classList.add("hidden");
+        document.getElementById("mobileUserNav")?.classList.remove("hidden");
+      },
+      () => {
+        document.getElementById("guestNav").classList.remove("hidden");
+        document.getElementById("userNav").classList.add("hidden");
+        document.getElementById("userNav").classList.remove("flex");
+        document.getElementById("mobileGuestNav")?.classList.remove("hidden");
+        document.getElementById("mobileUserNav")?.classList.add("hidden");
+      }
+    );
+
+    initSearch("lost");
+  </script>
+</body>
+</html>

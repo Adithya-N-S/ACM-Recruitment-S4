@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Dashboard — Lost & Found</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="./css/style.css" />
+
+  <!-- Favicon Fix -->
+  <link rel="icon" href="data:," />
+</head>
+
+<body class="bg-[#F8F5E9] text-[#24231F] min-h-screen flex flex-col overflow-x-hidden">
+
+<!-- Spinner -->
+<div id="globalSpinner" style="display:none">
+  <div class="spinner-ring"></div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar fixed top-0 left-0 right-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+
+    <!-- Logo -->
+    <a href="index.html" class="flex items-center gap-3 shrink-0">
+      <div class="w-8 h-8 border border-[#24231F] bg-[#EAE3D2] flex items-center justify-center font-display font-bold text-[#24231F] text-xs tracking-tight">
+        L&amp;F
+      </div>
+      <span class="font-display font-semibold text-[#24231F] text-base tracking-tight hidden sm:block whitespace-nowrap">
+        Lost &amp; Found
+      </span>
+    </a>
+
+    <!-- Desktop Nav -->
+    <div class="hidden lg:flex items-center gap-7 text-sm font-medium">
+      <a href="index.html"     class="nav-link">Home</a>
+      <a href="lost.html"      class="nav-link">Lost Items</a>
+      <a href="found.html"     class="nav-link">Found Items</a>
+      <a href="post.html"      class="nav-link">Post Item</a>
+      <a href="dashboard.html" class="nav-link nav-link-active">Dashboard</a>
+      <a href="contact.html"   class="nav-link">Contact</a>
+    </div>
+
+    <!-- Right -->
+    <div class="flex items-center gap-3 shrink-0">
+      <a href="post.html"
+         class="btn-primary hidden sm:flex px-4 py-2 text-xs uppercase tracking-[0.14em] font-semibold items-center gap-1.5 whitespace-nowrap">
+        <span>+</span>
+        <span>Post</span>
+      </a>
+
+      <button id="logoutBtn"
+              class="text-[#665D4E] hover:text-[#24231F] text-xs uppercase tracking-[0.14em] font-semibold transition-colors whitespace-nowrap">
+        Logout
+      </button>
+
+      <!-- Mobile -->
+      <button id="mobileMenuBtn"
+              class="lg:hidden text-[#24231F] p-2 border border-transparent hover:border-[#D8D0BE]" aria-label="Toggle Menu">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="hidden lg:hidden border-t border-[#D8D0BE] bg-[#F8F5E9]">
+    <div class="px-4 py-4 space-y-2 text-sm font-medium">
+      <a href="index.html"     class="block py-2 text-[#665D4E] hover:text-[#24231F]">Home</a>
+      <a href="lost.html"      class="block py-2 text-[#665D4E] hover:text-[#24231F]">Lost Items</a>
+      <a href="found.html"     class="block py-2 text-[#665D4E] hover:text-[#24231F]">Found Items</a>
+      <a href="post.html"      class="block py-2 text-[#665D4E] hover:text-[#24231F]">Post Item</a>
+      <a href="dashboard.html" class="block py-2 text-[#24231F] font-semibold">Dashboard</a>
+      <a href="contact.html"   class="block py-2 text-[#665D4E] hover:text-[#24231F]">Contact</a>
+      <div class="pt-3 border-t border-[#D8D0BE] flex items-center justify-between">
+        <a href="post.html" class="py-2 text-[#24231F] font-semibold">+ Post New Item</a>
+        <button id="mobileLogoutBtn" type="button" class="py-2 text-[#665D4E] hover:text-[#24231F] text-xs uppercase tracking-[0.14em] font-semibold">Logout</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Header -->
+<section class="pt-24 pb-8 px-4 border-b border-[#D8D0BE] bg-[#EAE3D2]/40">
+  <div class="max-w-7xl mx-auto">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+      <div class="flex items-center gap-4 min-w-0">
+        <div id="userAvatar"
+             class="w-14 h-14 sm:w-16 sm:h-16 shrink-0 border border-[#24231F] bg-[#EAE3D2] flex items-center justify-center font-display font-semibold text-[#24231F] text-2xl">U</div>
+        <div class="min-w-0 flex-1">
+          <div class="editorial-kicker mb-1">Member Ledger</div>
+          <h1 class="font-display text-2xl sm:text-3xl font-medium text-[#24231F] break-words" id="userName">User</h1>
+          <p class="text-[#665D4E] text-sm mt-0.5 break-all" id="userEmail">Loading account…</p>
+        </div>
+      </div>
+      <a href="post.html"
+         class="btn-primary px-5 py-3 text-xs uppercase tracking-[0.14em] font-semibold inline-flex items-center gap-2 self-start sm:self-auto">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+        </svg>
+        Post New Item
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<section class="py-8 px-4">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-5">
+    <div class="editorial-card p-6">
+      <div class="editorial-kicker mb-2">Total Posts</div>
+      <div id="statTotal" class="font-display text-4xl font-medium text-[#24231F]">0</div>
+    </div>
+    <div class="editorial-card p-6">
+      <div class="editorial-kicker mb-2">Open Items</div>
+      <div id="statOpen" class="font-display text-4xl font-medium text-[#24231F]">0</div>
+    </div>
+    <div class="editorial-card-muted p-6">
+      <div class="editorial-kicker mb-2">Reunited</div>
+      <div id="statReunited" class="font-display text-4xl font-medium text-[#24231F]">0</div>
+    </div>
+  </div>
+</section>
+
+<!-- Tabs -->
+<section class="px-4 flex-1">
+  <div class="max-w-7xl mx-auto">
+    <div class="flex items-center gap-6 border-b border-[#D8D0BE] mb-8">
+      <button data-tab="lost"
+              class="tab-btn tab-active py-3.5 text-xs uppercase tracking-[0.14em] font-semibold flex items-center gap-2">
+        Lost Items <span id="lostCount" class="px-2 py-0.5 bg-[#EAE3D2] border border-[#D8D0BE] text-[11px] text-[#24231F]">0</span>
+      </button>
+      <button data-tab="found"
+              class="tab-btn py-3.5 text-xs uppercase tracking-[0.14em] font-semibold flex items-center gap-2">
+        Found Items <span id="foundCount" class="px-2 py-0.5 bg-[#EAE3D2] border border-[#D8D0BE] text-[11px] text-[#24231F]">0</span>
+      </button>
+    </div>
+
+    <div id="dashGrid"
+         class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 pb-16">
+      <!-- Dashboard items rendered here -->
+    </div>
+  </div>
+</section>
+
+<footer class="border-t border-[#D8D0BE] py-6 px-4 text-center text-[#665D4E] text-xs bg-[#EAE3D2]/40">
+  © 2025 Lost &amp; Found Platform
+</footer>
+
+<!-- SCRIPTS -->
+<script type="module">
+  import { initDashboard } from "./js/dashboard.js?v=editorial";
+  import { logout } from "./js/auth.js";
+
+  document.getElementById("mobileMenuBtn")?.addEventListener("click", () => {
+    document.getElementById("mobileMenu").classList.toggle("hidden");
+  });
+  document.getElementById("logoutBtn")?.addEventListener("click", logout);
+  document.getElementById("mobileLogoutBtn")?.addEventListener("click", logout);
+
+  initDashboard();
+</script>
+
+</body>
+</html>

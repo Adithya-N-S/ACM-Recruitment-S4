@@ -1,0 +1,334 @@
+/* ============================================================
+   style.css — Lost & Found — Vintage Minimalist Editorial UI
+   ============================================================ */
+
+/* ── Google Fonts: Playfair Display & DM Sans ────────────────*/
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=Playfair+Display:ital,wght@0,400..800;1,400..700&display=swap');
+
+/* ── Design Tokens ──────────────────────────────────────────*/
+:root {
+  --bg-primary:     #F8F5E9;
+  --bg-secondary:   #EAE3D2;
+  --text-primary:   #24231F;
+  --text-secondary: #8B806D;
+  --text-readable:  #665D4E;
+  --border-soft:    #D8D0BE;
+  --border-ink:     #24231F;
+  --radius-card:    2px;
+}
+
+/* ── Base ───────────────────────────────────────────────────*/
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+body {
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Scrollbar ──────────────────────────────────────────────*/
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--border-soft); border-radius: 0; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-secondary); }
+
+/* ── Selection ──────────────────────────────────────────────*/
+::selection {
+  background: var(--text-primary);
+  color: var(--bg-primary);
+}
+
+/* ── Editorial Typography ───────────────────────────────────*/
+.font-display,
+.font-editorial {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+}
+
+.font-body {
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.editorial-kicker {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-readable);
+}
+
+.text-muted-readable {
+  color: var(--text-readable);
+}
+
+/* ── Navbar ─────────────────────────────────────────────────*/
+.navbar {
+  background-color: rgba(248, 245, 233, 0.96);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.nav-link {
+  position: relative;
+  color: var(--text-readable);
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--text-primary);
+}
+
+.nav-link-active {
+  color: var(--text-primary);
+}
+
+.nav-link-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1px;
+  background-color: var(--border-ink);
+}
+
+/* ── Surfaces & Cards ───────────────────────────────────────*/
+.editorial-card {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-card);
+  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+}
+
+.editorial-card:hover {
+  border-color: var(--border-ink);
+}
+
+.editorial-card-muted {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-card);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.editorial-card-muted:hover {
+  border-color: var(--border-ink);
+}
+
+.editorial-frame {
+  border: 1px solid var(--border-ink);
+  border-radius: var(--radius-card);
+  background-color: var(--bg-primary);
+}
+
+/* ── Buttons ────────────────────────────────────────────────*/
+.btn-primary {
+  background-color: var(--text-primary);
+  color: var(--bg-primary);
+  border: 1px solid var(--border-ink);
+  border-radius: var(--radius-card);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background-color: #3A3832;
+  border-color: #3A3832;
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-ink);
+  border-radius: var(--radius-card);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  cursor: pointer;
+}
+
+.btn-outline:hover {
+  background-color: var(--bg-secondary);
+  transform: translateY(-1px);
+}
+
+.btn-subtle {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-card);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+  cursor: pointer;
+}
+
+.btn-subtle:hover {
+  border-color: var(--border-ink);
+}
+
+/* ── Input fields ───────────────────────────────────────────*/
+.input-field {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-card);
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: var(--border-ink);
+  background-color: #FCFBF4;
+}
+
+.input-field::placeholder {
+  color: var(--text-readable);
+  opacity: 0.9;
+}
+
+select.input-field option {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* ── Tabs ───────────────────────────────────────────────────*/
+.tab-btn {
+  border-bottom: 1px solid transparent;
+  color: var(--text-readable);
+  transition: color 0.2s ease, border-color 0.2s ease;
+  cursor: pointer;
+}
+
+.tab-btn:hover {
+  color: var(--text-primary);
+}
+
+.tab-active {
+  border-bottom: 2px solid var(--border-ink);
+  color: var(--text-primary);
+}
+
+/* ── Dividers ───────────────────────────────────────────────*/
+.rule-soft {
+  border-color: var(--border-soft);
+}
+
+.rule-ink {
+  border-color: var(--border-ink);
+}
+
+/* ── Loading Spinner ────────────────────────────────────────*/
+#globalSpinner {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(248, 245, 233, 0.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spinner-ring {
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--border-soft);
+  border-top-color: var(--text-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Subtle Animations ──────────────────────────────────────*/
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.animate-fade-in-up { animation: fadeInUp 0.45s ease both; }
+.animate-fade-in    { animation: fadeIn   0.35s ease both; }
+
+.delay-100 { animation-delay: 0.08s; }
+.delay-200 { animation-delay: 0.16s; }
+.delay-300 { animation-delay: 0.24s; }
+.delay-400 { animation-delay: 0.32s; }
+
+/* ── Image Upload Zone ──────────────────────────────────────*/
+.upload-zone {
+  border: 1px dashed var(--text-secondary);
+  background-color: rgba(234, 227, 210, 0.35);
+  border-radius: var(--radius-card);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+  cursor: pointer;
+}
+
+.upload-zone:hover,
+.upload-zone.drag-over {
+  border-color: var(--border-ink);
+  border-style: solid;
+  background-color: var(--bg-secondary);
+}
+
+/* ── Progress bar ───────────────────────────────────────────*/
+.progress-bar {
+  height: 3px;
+  background-color: var(--border-soft);
+  border-radius: 0;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: var(--text-primary);
+  transition: width 0.3s ease;
+}
+
+/* ── Editorial Image Framing ────────────────────────────────*/
+.editorial-photo {
+  filter: sepia(8%) contrast(98%);
+  transition: transform 0.5s ease, filter 0.3s ease;
+}
+
+.group:hover .editorial-photo {
+  filter: sepia(0%) contrast(100%);
+}
+
+/* ── line-clamp ─────────────────────────────────────────────*/
+.line-clamp-1 {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ── Responsive ─────────────────────────────────────────────*/
+@media (max-width: 640px) {
+  .font-display { letter-spacing: -0.01em; }
+}
