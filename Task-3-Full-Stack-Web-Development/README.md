@@ -1,8 +1,6 @@
 # Lost & Found Platform
 
-## Live Demo
-
-[Visit Lost & Found](https://adithya-n-s.github.io/ACM-Recruitment-S4/)
+## Live Demo: [Visit Lost & Found](https://adithya-n-s.github.io/ACM-Recruitment-S4/)
 
 A static Lost & Found app hosted on GitHub Pages, using Supabase Auth, Postgres, and Storage.
 
